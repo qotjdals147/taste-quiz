@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내 시험지 만들기 — 내 취향 맞히기</title>
+<meta name="description" content="20문항에 답해 내 취향 시험지를 만들고 공유 링크를 받으세요. 1분이면 끝나고, 링크 하나로 친구·연인이 나를 얼마나 아는지 점수가 나옵니다.">
+<meta name="robots" content="index, follow">
+<meta name="google-adsense-account" content="ca-pub-1889583966867923">
+<meta name="theme-color" content="#6D4AFF">
+<link rel="canonical" href="https://taste-quiz.pages.dev/create/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236D4AFF'/%3E%3Ctext x='50' y='72' font-family='-apple-system,Apple SD Gothic Neo,sans-serif' font-size='54' font-weight='800' fill='%23fff' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1889583966867923" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">← 취향 맞히기</a>
+  <span class="brand">내 시험지 만들기</span>
+</header>
+
+<main class="wrap">
+  <!-- 닉네임 -->
+  <section id="intro">
+    <h1 style="font-size:clamp(1.9rem,8vw,2.6rem)">내 시험지<br>만들기</h1>
+    <p class="lede">먼저 <b>내 답</b>을 고릅니다. 20문항, 1분이면 끝나요. 다 고르면 공유 링크가 나옵니다.</p>
+    <div class="panel">
+      <div class="field">
+        <label class="field-label" for="nickInput">순위표에 보일 내 이름 <span class="field-sub">2~10자, 별명 권장</span></label>
+        <input class="input" id="nickInput" type="text" maxlength="10" placeholder="예: 성민, 콩이, 민지" autocomplete="nickname">
+      </div>
+      <button class="btn" id="introNext" type="button">20문항 시작하기</button>
+      <p class="err" id="introErr" hidden></p>
+      <p class="hint">이 이름은 순위표에만 쓰이고, 링크에도 함께 담깁니다. 실명보다 별명을 권해요.</p>
+    </div>
+  </section>
+
+  <!-- 문항 -->
+  <section id="quiz" hidden>
+    <div class="qhead">
+      <span class="who" id="quizWho">내 시험지</span>
+      <span class="count" id="quizCount">1 / 20</span>
+    </div>
+    <div class="progress"><i id="quizBar"></i></div>
+
+    <div class="panel">
+      <span class="tagline" id="quizTag">연락</span>
+      <h2 class="qtitle" id="quizQ">—</h2>
+      <div class="opts" id="quizOpts"></div>
+      <div class="navrow">
+        <button class="back-btn" id="prevBtn" type="button">← 이전</button>
+        <button class="btn" id="nextBtn" type="button">다음</button>
+      </div>
+      <p class="hint" id="quizHint">답을 고르면 다음 문항으로 넘어갑니다.</p>
+    </div>
+  </section>
+
+  <!-- 완료 -->
+  <section id="done" hidden>
+    <h1 style="font-size:clamp(1.8rem,7.5vw,2.4rem)">시험지 완성!</h1>
+    <p class="lede">아래 링크를 친구나 연인에게 보내세요. 상대가 풀면 <b>점수와 순위표</b>가 쌓입니다.</p>
+
+    <div class="panel">
+      <div class="field">
+        <span class="field-label">공유 링크</span>
+        <div class="linkbox">
+          <input id="shareInput" type="text" readonly aria-label="공유 링크">
+          <button id="copyBtn" type="button">복사</button>
+        </div>
+      </div>
+      <button class="btn" id="shareBtn" type="button">카카오톡·문자로 보내기</button>
+      <div class="btn-row">
+        <a class="btn ghost" id="openPlay" href="#" target="_blank" rel="noopener">내 링크 열어 보기</a>
+        <a class="btn ghost" id="openBoard" href="#">순위표 보기</a>
+      </div>
+      <p class="notice" id="doneNote">링크에는 내 닉네임과 20개 정답이 함께 담깁니다. 링크를 아는 사람은 정답을 볼 수 있으니, 정말 감추고 싶은 이야기는 넣지 마세요.</p>
+      <p class="hint">순위표는 친구들이 풀기 시작하면 채워집니다. 새로고침하면 최신 상태로 보여요.</p>
+    </div>
+
+    <div class="panel">
+      <div class="field">
+        <span class="field-label">링크가 안 열린다면</span>
+        <p class="hint" style="margin-top:0">주소를 복사해 브라우저 주소창에 붙여 넣어 보세요. 카카오톡 미리보기에서는 잘리지 않지만, 일부 앱은 긴 주소를 줄여 표시할 수 있습니다.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn ghost" id="editBtn" type="button">답 고치기</button>
+        <button class="btn ghost" id="resetBtn" type="button">처음부터</button>
+      </div>
+    </div>
+
+    <div class="ad">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;min-height:100px" data-ad-client="ca-pub-1889583966867923" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <section class="prose">
+      <h2>이렇게 하면 더 재미있어요</h2>
+      <ul>
+        <li>보낼 때 “몇 점 나오는지 봐야 해”라고 한마디 붙이면 대부분 바로 풉니다.</li>
+        <li>상대도 시험지를 만들어 보내게 하면 서로 점수를 비교할 수 있어요.</li>
+        <li>단톡방에 뿌리면 친구들 순위표가 한 번에 완성됩니다.</li>
+      </ul>
+    </section>
+  </section>
+
+  <p class="toast" id="toast" role="status" hidden></p>
+</main>
+
+<footer class="foot">
+  <nav aria-label="바닥글">
+    <a href="https://apppack.pages.dev/">앱팩 전체 앱</a>
+    <a href="/">취향 맞히기</a>
+    <a href="https://five-sec-quiz.pages.dev/">5초 퀴즈</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+  </nav>
+  <p>앱팩(AppPack) · 내 취향 맞히기 · 광고가 표시될 수 있습니다.</p>
+</footer>
+
+<script src="/data.js"></script>
+<script src="/common.js"></script>
+<script src="/create.js"></script>
+<script>
+(function(){
+  window.addEventListener('load', function(){
+    try {
+      document.querySelectorAll('ins.adsbygoogle').forEach(function(ins){
+        if (!ins.getAttribute('data-adsbygoogle-status')) { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+      });
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

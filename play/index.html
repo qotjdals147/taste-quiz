@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>취향 시험지 풀기 — 내 취향 맞히기</title>
+<meta name="description" content="친구가 만든 취향 시험지 20문항에 답하고, 내가 그 사람을 얼마나 아는지 점수와 순위를 확인하세요.">
+<meta name="robots" content="noindex, follow">
+<meta name="google-adsense-account" content="ca-pub-1889583966867923">
+<meta name="theme-color" content="#6D4AFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236D4AFF'/%3E%3Ctext x='50' y='72' font-family='-apple-system,Apple SD Gothic Neo,sans-serif' font-size='54' font-weight='800' fill='%23fff' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1889583966867923" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">← 취향 맞히기</a>
+  <span class="brand" id="topBrand">시험지 풀기</span>
+</header>
+
+<main class="wrap">
+  <p class="toast" id="toast" role="status" hidden></p>
+
+  <!-- 잘못된 링크 -->
+  <section id="badlink" hidden>
+    <h1 style="font-size:clamp(1.8rem,7.5vw,2.4rem)">링크가<br>열리지 않아요</h1>
+    <p class="lede">주소가 잘렸거나 오래된 링크일 수 있어요. 친구에게 링크를 <b>한 번 더 받아</b> 주세요.</p>
+    <div class="panel">
+      <a class="btn" href="/">내 시험지 만들러 가기</a>
+      <a class="btn ghost" href="/" style="margin-top:8px">앱 첫 화면</a>
+    </div>
+  </section>
+
+  <!-- 닉네임 -->
+  <section id="nickStep" hidden>
+    <span class="tagline" id="nickFrom">누군가의 시험지</span>
+    <h1 style="font-size:clamp(1.8rem,7.5vw,2.5rem)"><span id="creatorName">친구</span>의<br>취향 시험지</h1>
+    <p class="lede">20문항, 1분이면 끝나요. 내가 <b>이 사람을 얼마나 아는지</b> 점수로 나옵니다. 틀려도 괜찮아요, 그게 더 재미있으니까.</p>
+    <div class="panel">
+      <div class="field">
+        <label class="field-label" for="nickInput">순위표에 보일 내 이름 <span class="field-sub">2~10자, 별명 권장</span></label>
+        <input class="input" id="nickInput" type="text" maxlength="10" placeholder="예: 동생, 지우, 콩이" autocomplete="nickname">
+      </div>
+      <button class="btn" id="startBtn" type="button">20문항 시작</button>
+      <p class="err" id="nickErr" hidden></p>
+      <p class="hint">이 이름과 점수가 시험지 순위표에 남습니다. 실명보다 별명을 권해요.</p>
+    </div>
+  </section>
+
+  <!-- 풀이 -->
+  <section id="playStep" hidden>
+    <div class="qhead">
+      <span class="who" id="playWho">시험지</span>
+      <span class="count" id="playCount">1 / 20</span>
+    </div>
+    <div class="progress"><i id="playBar"></i></div>
+
+    <div class="panel">
+      <span class="tagline" id="playTag">연락</span>
+      <h2 class="qtitle" id="playQ">—</h2>
+      <div class="opts" id="playOpts"></div>
+      <div class="navrow">
+        <button class="back-btn" id="prevBtn" type="button">← 이전</button>
+        <button class="btn" id="nextBtn" type="button">다음</button>
+      </div>
+      <p class="hint" id="playHint">이 사람이라면 뭘 골랐을지 생각해 보세요.</p>
+    </div>
+  </section>
+
+  <!-- 결과 -->
+  <section id="resultStep" hidden>
+    <div class="panel">
+      <div class="result-hero">
+        <p class="kicker" id="resKicker">시험지 결과</p>
+        <div class="score-ring" id="scoreRing" style="--p:0">
+          <b id="resScore">0</b>
+          <span>/ 20</span>
+        </div>
+        <p class="tier" id="resTier">—</p>
+        <p class="tier-line" id="resLine">—</p>
+      </div>
+      <p class="notice" id="saveNote" hidden></p>
+      <div class="btn-row">
+        <a class="btn ghost" id="boardLink" href="#">순위표 보기</a>
+        <a class="btn ghost" href="/create/">내 시험지 만들기</a>
+      </div>
+      <button class="btn ghost" id="retryBtn" type="button" style="margin-top:8px">다시 풀기 (200원) · 준비 중</button>
+    </div>
+
+    <section class="panel">
+      <h2 class="qtitle" style="font-size:1.05rem; margin-bottom:10px">문항별로 보기</h2>
+      <ul class="breakdown" id="breakdown"></ul>
+    </section>
+
+    <section class="panel">
+      <h2 class="qtitle" style="font-size:1.05rem; margin-bottom:10px">지금 순위</h2>
+      <ul class="ranklist" id="rankList"></ul>
+      <p class="hint" id="rankHint">친구들이 풀수록 순위가 바뀝니다.</p>
+      <button class="btn ghost" id="refreshRank" type="button" style="margin-top:10px">순위 새로고침</button>
+    </section>
+
+    <div class="ad">
+      <span class="ad-label">AD</span>
+      <ins class="adsbygoogle" style="display:block;min-height:100px" data-ad-client="ca-pub-1889583966867923" data-ad-format="auto" data-full-width-responsive="true"></ins>
+    </div>
+
+    <section class="prose">
+      <h2>이 결과를 읽는 법</h2>
+      <p>점수는 <b>내가 그 사람을 얼마나 알고 있었는지</b>입니다. 그 사람이 나를 아는 정도와는 다를 수 있어요. 같은 시험지를 나도 만들어 서로 풀어 보면 두 사람의 온도 차이를 볼 수 있습니다.</p>
+      <p>틀린 문항은 대화의 재료입니다. “너는 내가 이걸 고를 줄 알았어?”라고 물으면 생각보다 긴 이야기가 나옵니다.</p>
+    </section>
+  </section>
+</main>
+
+<!-- 결과 등록 전 10초 모달 -->
+<div class="modal" id="payModal" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
+  <div class="modal-card">
+    <p class="modal-kicker">결과 등록까지 잠깐</p>
+    <h2 class="modal-title" id="payTitle">💸 200원 결제하고 다시 풀기</h2>
+    <p class="modal-body">지금 등록하면 이번 답으로 점수가 확정됩니다. 200원을 결제하면 <b>한 번 더 풀어</b> 더 좋은 점수로 등록할 수 있어요.</p>
+    <div class="countdown">
+      <span class="num" id="cdNum">10</span>
+      <span class="cd-label" id="cdLabel" aria-live="polite">초 뒤에 자동으로<br>결과가 등록됩니다</span>
+    </div>
+    <div class="cdbar"><i id="cdBar"></i></div>
+    <button class="pay-btn" id="payBtn" type="button">200원 결제하고 다시 풀기</button>
+    <button class="cancel-btn" id="cancelBtn" type="button">취소하고 결과 등록</button>
+    <p class="modal-note">취소하거나 10초가 지나면 <b>지금 답으로 결과가 바로 등록</b>됩니다.</p>
+  </div>
+</div>
+
+<!-- 나이스페이 심사 안내 -->
+<div class="modal" id="noticeModal" hidden role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="modal-card">
+    <p class="modal-kicker">결제 준비 중</p>
+    <h2 class="modal-title" id="noticeTitle">나이스페이 실결제 심사 중이에요</h2>
+    <p class="modal-body">곧 실결제가 열립니다. 지금은 200원 결제 없이, <b>이번 답으로 결과를 확인</b>해 주세요. 다음에 다시 도전할 수 있게 준비해 둘게요.</p>
+    <button class="btn" id="noticeOk" type="button">결과 확인하기</button>
+  </div>
+</div>
+
+<footer class="foot">
+  <nav aria-label="바닥글">
+    <a href="https://apppack.pages.dev/">앱팩 전체 앱</a>
+    <a href="/">취향 맞히기</a>
+    <a href="/privacy/">개인정보처리방침</a>
+    <a href="/terms/">이용약관</a>
+  </nav>
+  <p>앱팩(AppPack) · 내 취향 맞히기 · 광고가 표시될 수 있습니다.</p>
+</footer>
+
+<script src="/data.js"></script>
+<script src="/common.js"></script>
+<script src="/play.js"></script>
+<script>
+(function(){
+  window.addEventListener('load', function(){
+    try {
+      document.querySelectorAll('ins.adsbygoogle').forEach(function(ins){
+        if (!ins.getAttribute('data-adsbygoogle-status')) { (window.adsbygoogle = window.adsbygoogle || []).push({}); }
+      });
+    } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

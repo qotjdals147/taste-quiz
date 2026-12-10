@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 — 내 취향 맞히기</title>
+<meta name="description" content="내 취향 맞히기의 개인정보처리방침. 시험지 정답은 링크에만 담기고, 순위표를 위해 닉네임·점수·푼 시각만 저장합니다. 광고와 쿠키 처리 방법을 안내합니다.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://taste-quiz.pages.dev/privacy/">
+<meta name="theme-color" content="#6D4AFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236D4AFF'/%3E%3Ctext x='50' y='72' font-family='-apple-system,Apple SD Gothic Neo,sans-serif' font-size='54' font-weight='800' fill='%23fff' text-anchor='middle'%3E%3F%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<style>
+.doc{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+.doc h1{font-size:clamp(1.7rem,6.5vw,2.2rem);margin:0 0 6px;font-family:"Gothic A1",sans-serif;font-weight:800}
+.doc .meta{color:var(--sub);font-size:13px;margin:0 0 22px}
+.doc h2{font-size:1.05rem;margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.doc p,.doc li{font-size:14.5px;color:var(--sub);word-break:keep-all}
+.doc p{margin:0 0 10px}
+.doc ul,.doc ol{padding-left:20px;margin:0 0 12px}
+.doc li{margin-bottom:5px}
+.doc b,.doc strong{color:var(--ink)}
+.doc table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:13px}
+.doc th,.doc td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top;color:var(--sub)}
+.doc th{background:var(--chip);color:var(--ink);font-size:12.5px}
+.doc .note{background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin:14px 0}
+.doc .note p{margin:0;font-size:13.5px}
+.doc a{color:var(--accent)}
+.doc .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub);line-height:1.9}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="back" href="/">← 취향 맞히기</a>
+  <span class="brand">앱팩</span>
+</header>
+<main class="doc">
+  <h1>개인정보처리방침</h1>
+  <p class="meta">시행일 2026년 12월 10일 · 운영 앱팩(AppPack)</p>
+
+  <div class="note">
+    <p><b>한 줄 요약:</b> 회원가입·로그인·결제가 없습니다. 시험지의 <b>정답</b>은 링크 안에만 담기고 서버에 저장되지 않습니다. 순위표를 위해 <b>닉네임·점수·푼 시각</b>만 서버에 저장합니다.</p>
+  </div>
+
+  <h2>1. 수집·저장하는 정보</h2>
+  <table>
+    <thead><tr><th>항목</th><th>위치</th><th>목적</th><th>보관 기간</th></tr></thead>
+    <tbody>
+      <tr><td>시험지 정답 20개, 출제자 닉네임</td><td>공유 링크(주소)에 포함</td><td>시험지 전달·채점</td><td>링크를 보관하는 동안(서버 저장 없음)</td></tr>
+      <tr><td>푼 사람 닉네임, 점수, 푼 시각</td><td>Cloudflare KV(서버)</td><td>순위표 표시</td><td>최대 1년 뒤 자동 삭제</td></tr>
+      <tr><td>내가 쓴 닉네임, 진행 중인 답</td><td>이 기기의 localStorage</td><td>작성 내용 복원</td><td>브라우저 기록 삭제 시까지</td></tr>
+      <tr><td>접속 IP, 요청 정보</td><td>Cloudflare(호스팅)</td><td>서비스 제공·보안·남용 방지</td><td>호스팅 사업자 정책</td></tr>
+    </tbody>
+  </table>
+  <p>이름·전화번호·이메일·주민등록번호 등은 입력받지 않습니다. 닉네임은 순위표에 그대로 표시되므로 실명보다 별명을 권합니다. 같은 시험지에 최대 300건까지만 저장되며, 초과분은 등록되지 않습니다.</p>
+
+  <h2>2. 시험지 정답이 링크에 담깁니다</h2>
+  <p>공유 링크에는 출제자의 닉네임과 20개 정답이 인코딩되어 들어갑니다. 서버에 시험지를 저장하지 않기 위한 방식입니다. 따라서 <b>링크를 받은 사람은 누구나 정답을 확인할 수 있습니다</b>. 정말 감추고 싶은 내용은 문항에 넣지 마세요. 링크를 다시 보내지 않으면 더 이상 접근할 수 없습니다.</p>
+
+  <h2>3. 순위표 정보의 이용</h2>
+  <p>푼 사람의 닉네임·점수·푼 시각은 같은 시험지의 순위표에 표시됩니다. 순위표는 그 시험지 링크를 아는 사람이면 누구나 볼 수 있습니다. 어떤 문항에서 어떤 답을 골랐는지는 저장하지 않으며, 점수 계산은 등록 요청 때 서버에서 한 번만 이뤄집니다.</p>
+
+  <h2>4. 제3자 제공 및 처리위탁</h2>
+  <p>개인정보를 판매하거나 광고 목적으로 제3자에게 제공하지 않습니다.</p>
+  <table>
+    <thead><tr><th>사업자</th><th>역할</th><th>관련 정보</th></tr></thead>
+    <tbody>
+      <tr><td>Cloudflare, Inc.</td><td>웹 호스팅, Workers·KV 저장소</td><td>닉네임·점수·푼 시각, 접속 정보</td></tr>
+      <tr><td>Google LLC</td><td>광고 게재(AdSense)</td><td>쿠키, 광고 식별자</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. 광고와 쿠키</h2>
+  <p>이 앱은 Google AdSense 광고를 게재합니다. Google과 제3자 광고 사업자는 쿠키를 사용해 이전 방문 기록에 기반한 광고를 표시할 수 있습니다.</p>
+  <ul>
+    <li>맞춤 광고는 <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google 광고 설정</a>에서 끌 수 있습니다.</li>
+    <li>제3자 쿠키는 <a href="https://www.aboutads.info" target="_blank" rel="noopener">aboutads.info</a>에서 거부할 수 있습니다.</li>
+    <li>쿠키를 차단해도 시험지 제작·풀이 기능은 동작합니다.</li>
+  </ul>
+
+  <h2>6. 이용자의 권리와 삭제</h2>
+  <p>순위표에 남은 내 기록의 삭제를 원하면 아래 문의처로 <b>시험지 링크와 닉네임</b>을 보내 주세요. 확인 후 해당 기록을 지웁니다. 기기에 저장된 작성 내용은 브라우저 설정에서 사이트 데이터를 삭제하면 함께 지워집니다.</p>
+
+  <h2>7. 아동의 개인정보</h2>
+  <p>만 14세 미만 아동을 주 대상으로 하지 않으며, 아동의 개인정보를 별도로 수집하지 않습니다. 보호자의 요청이 있으면 해당 기록을 삭제합니다.</p>
+
+  <h2>8. 방침의 변경</h2>
+  <p>수집 항목이나 이용 목적이 바뀌면 이 페이지에 변경 내용과 시행일을 먼저 게시합니다.</p>
+
+  <h2>9. 문의</h2>
+  <p>앱팩 대표 배성민 · <a href="mailto:zxcv1747@naver.com">zxcv1747@naver.com</a></p>
+
+  <div class="foot">
+    <p>앱팩(AppPack) · 내 취향 맞히기<br>
+    <a href="/">앱 첫 화면</a> · <a href="/terms/">이용약관</a> · <a href="https://apppack.pages.dev/">앱팩 전체 앱</a></p>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# 내 취향 맞히기 API — Cloudflare Worker + KV
+# 배포: npx wrangler deploy   (계정: Simhyeonu8@gmail.com's Account)
+name = "taste-quiz-api"
+main = "api/worker.js"
+compatibility_date = "2026-12-01"
+
+[[kv_namespaces]]
+binding = "QUIZ_KV"
+id = "9b97c1eef73640dc985dbad36c5a6b68"
