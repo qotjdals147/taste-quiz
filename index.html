@@ -92,13 +92,34 @@
 
 <header class="topbar">
   <a class="back" href="https://apppack.pages.dev/" aria-label="앱팩으로 돌아가기">← 앱팩</a>
-  <span class="brand">스낵 시리즈</span>
+  <span class="brand">취향 맞히기</span>
+  <button class="help" type="button" id="helpBtn" aria-haspopup="dialog">❓ 사용법</button>
   <a class="sibling" href="https://five-sec-quiz.pages.dev/">5초 퀴즈 ↗</a>
 </header>
 
+<dialog class="sheet" id="helpModal" aria-labelledby="helpTitle">
+  <div class="sheet-head">
+    <h2 id="helpTitle">내 취향 맞히기 사용법</h2>
+    <button class="sheet-x" type="button" id="helpClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="sheet-body">
+    <ol class="rules">
+      <li><b>내 답을 고릅니다.</b> 20문항, 각 4개 중 하나. 1분이면 끝나요.</li>
+      <li><b>링크를 보냅니다.</b> 만들어진 주소를 카카오톡·문자 아무 데나 붙여 넣기.</li>
+      <li><b>점수와 순위표를 봅니다.</b> 친구가 풀 때마다 순위표가 쌓입니다.</li>
+    </ol>
+    <h3>왜 20문항인가요</h3>
+    <p>한두 개 물어보면 재미로 끝나고, 서른 개를 넘으면 지쳐서 대충 찍습니다. 스무 개는 <b>1~2분이면 풀리면서도 서로를 제법 드러내는</b> 선입니다. 연락 빈도와 답장 속도, 주말과 여행 스타일, 갈등 푸는 방식, 맛집·맵기 취향, 소비와 선물, 고민 상담, 속마음을 여는 속도까지 — 실제로 부딪히는 지점들로 골랐습니다.</p>
+    <h3>점수와 순위표</h3>
+    <p>20문항 각 1점, 만점 20점입니다. 18점 이상 “거의 다 안다”, 15점 이상 “꽤 잘 아는 사이”, 11점 이상 “아는 듯 모르는 사이”. 푼 사람의 닉네임과 점수가 시험지별 순위표에 쌓이고, 점수가 같으면 먼저 푼 사람이 위로 갑니다.</p>
+  </div>
+</dialog>
+
 <main class="wrap" id="app">
-  <h1>내 취향<br>맞히기</h1>
-  <p class="lede">내 취향 <b>20개</b>를 먼저 고르고, 링크 하나를 보내세요. 친구나 연인이 나를 <b>얼마나 아는지</b> 점수로 나옵니다. 틀린 문항까지 하나씩 보여 줘요.</p>
+  <div class="titlebar">
+    <h1>내 취향 맞히기</h1>
+    <p class="lede">내 취향 <b>20개</b>를 고르고 링크 하나만 보내면, 친구가 나를 <b>얼마나 아는지</b> 점수로 나옵니다.</p>
+  </div>
 
   <a class="cta-card" href="/create/">
     <b>내 시험지 만들기</b>
@@ -107,12 +128,12 @@
   </a>
 
   <div class="mini-grid">
-    <a class="mini-card" href="#how"><b>어떻게 하나요?</b><span>3단계로 끝</span></a>
+    <a class="mini-card" href="#how"><b>3단계면 끝</b><span>만들고 → 보내고 → 점수</span></a>
     <a class="mini-card" href="#faq"><b>자주 묻는 질문</b><span>점수·순위표·재도전</span></a>
   </div>
 
-  <section class="panel" style="margin-top:14px">
-    <h2 class="qtitle" style="font-size:1.05rem">이런 걸 물어봐요</h2>
+  <section class="panel" id="how">
+    <h2 class="qtitle">이런 걸 물어봐요</h2>
     <ul class="sample-q">
       <li><span>연락</span>연락은 얼마나 자주 하는 편이야?</li>
       <li><span>갈등</span>싸우면 어떻게 푸는 편이야?</li>
@@ -128,47 +149,34 @@
     <ins class="adsbygoogle" style="display:block;min-height:100px" data-ad-client="ca-pub-1889583966867923" data-ad-format="auto" data-full-width-responsive="true"></ins>
   </div>
 
-  <section class="panel" id="how">
-    <h2 class="qtitle" style="font-size:1.05rem">3단계면 끝</h2>
-    <ol class="steps">
-      <li><b>내 답을 고릅니다.</b> 20문항, 각 4개 중 하나. 1분이면 끝나요.</li>
-      <li><b>링크를 보냅니다.</b> 만들어진 주소를 카카오톡·문자 아무 데나 붙여 넣기.</li>
-      <li><b>점수와 순위표를 봅니다.</b> 친구가 풀 때마다 순위표가 쌓입니다.</li>
-    </ol>
-  </section>
-
-  <section class="prose">
-    <h2>왜 20문항인가요</h2>
-    <p>한두 개 물어보면 재미로 끝나고, 서른 개를 넘으면 지쳐서 대충 찍습니다. 스무 개는 <b>1~2분이면 풀리면서도 서로를 제법 드러내는</b> 선입니다. 연락 빈도와 답장 속도, 주말과 여행 스타일, 갈등을 푸는 방식, 만남의 주기, 약속 시간, 맛집·맵기 취향, 소비와 선물, 고민 상담 방식, 속마음을 여는 속도, 술자리와 SNS, 계획 성향, 그리고 관계에서 못 참는 것까지 — 실제로 부딪히는 지점들로 골랐습니다.</p>
-    <p>“정답”을 맞히는 시험이 아닙니다. 상대가 나를 <b>어떻게 기억하고 있는지</b>를 보는 시험이에요. 그래서 틀린 문항이 더 재미있습니다. 결과 화면에서 내가 고른 답과 상대가 고른 답을 나란히 보여 주니, “너는 내가 이럴 줄 알았어?”로 대화가 이어집니다.</p>
-
-    <h2>점수와 순위표</h2>
-    <p>20문항 각 1점, 만점 20점입니다. 18점 이상이면 “거의 다 안다”, 15점 이상은 “꽤 잘 아는 사이”, 11점 이상은 “아는 듯 모르는 사이”로 등급이 나옵니다. 푼 사람의 닉네임과 점수는 시험지별 순위표에 쌓이고, 점수가 같으면 먼저 푼 사람이 위로 갑니다. 순위표는 시험지를 만든 사람과 결과를 본 사람이 같은 링크로 볼 수 있습니다.</p>
-
-    <h2>링크에 담기는 것</h2>
-    <p>시험지 주소에는 <b>출제자 닉네임과 20개 정답</b>이 함께 담깁니다. 그래서 서버에 시험지를 저장하지 않아도 되고, 링크를 받은 사람은 누구나 바로 풀 수 있습니다. 주소를 아는 사람은 정답을 볼 수 있다는 뜻이니, 정말 감추고 싶은 이야기는 넣지 마세요. 푼 사람의 닉네임·점수만 순위표를 위해 저장됩니다.</p>
-
-    <div class="ad">
-      <span class="ad-label">AD</span>
-      <ins class="adsbygoogle" style="display:block;min-height:100px" data-ad-client="ca-pub-1889583966867923" data-ad-format="auto" data-full-width-responsive="true"></ins>
-    </div>
-
-    <h2>이렇게 쓰면 재미있어요</h2>
-    <ul>
-      <li><b>커플</b> — 서로 시험지를 만들어 동시에 풀고, 점수가 낮은 쪽이 커피 사기.</li>
-      <li><b>친구 모임</b> — 한 명이 시험지를 만들고 단톡방에 뿌리면 순위표가 바로 완성됩니다.</li>
-      <li><b>팀·동아리</b> — 새로 온 사람이 기존 멤버를 얼마나 아는지 웃으면서 확인.</li>
-      <li><b>오랜 친구</b> — “우린 이 정도는 알 거라고 생각했는데”를 확인하는 용도.</li>
-    </ul>
-
-    <h2 id="faq">자주 묻는 질문</h2>
+  <details class="faq" id="faq">
+    <summary>자주 묻는 질문</summary>
     <details><summary>회원가입이나 앱 설치가 필요한가요?</summary><p>없습니다. 링크를 열고 닉네임만 적으면 바로 시작합니다. 닉네임은 순위표에 표시될 이름이니 실명보다 별명을 권합니다.</p></details>
     <details><summary>점수는 어떻게 계산되나요?</summary><p>두 사람의 답이 같은 문항마다 1점입니다. 20점 만점이고, 결과 화면에서 문항별로 내 답과 상대 답을 나란히 볼 수 있습니다.</p></details>
     <details><summary>결과 등록 전에 다시 풀 수 있나요?</summary><p>마지막 문제를 제출하면 10초 카운트다운과 함께 “200원 결제하고 다시 풀기” 선택지가 뜹니다. 10초가 지나거나 취소를 누르면 그대로 결과가 등록됩니다. 200원 결제는 나이스페이 실결제 심사가 끝난 뒤 열릴 예정이라, 지금은 안내를 보여 준 뒤 결과 확인으로 넘어갑니다.</p></details>
     <details><summary>푼 사람들의 순위는 어디서 보나요?</summary><p>시험지를 만든 직후 화면과 결과 화면에 “순위표 보기”가 있습니다. 닉네임·점수·푼 시각이 순위대로 나오고, 새로고침하면 최신 상태로 갱신됩니다.</p></details>
     <details><summary>내가 만든 시험지를 지우고 싶어요</summary><p>링크를 더 이상 보내지 않으면 됩니다. 링크 주소를 아는 사람만 풀 수 있고, 순위표도 그 주소를 아는 사람만 볼 수 있습니다. 이미 쌓인 점수를 지우는 기능은 준비 중입니다.</p></details>
     <details><summary>같은 사람이 여러 번 풀면?</summary><p>닉네임을 바꾸지 않으면 순위표에 여러 줄로 쌓입니다. 한 번만 남기고 싶다면 닉네임 뒤에 숫자를 붙여 구분하거나, 새 닉네임으로 한 번만 푸세요.</p></details>
-  </section>
+  </details>
+
+  <details class="seo">
+    <summary>앱 소개 · 자세한 이용 방법</summary>
+    <h3>링크에 담기는 것</h3>
+    <p>시험지 주소에는 <b>출제자 닉네임과 20개 정답</b>이 함께 담깁니다. 그래서 서버에 시험지를 저장하지 않아도 되고, 링크를 받은 사람은 누구나 바로 풀 수 있습니다. 주소를 아는 사람은 정답을 볼 수 있다는 뜻이니, 정말 감추고 싶은 이야기는 넣지 마세요. 푼 사람의 닉네임·점수만 순위표를 위해 저장됩니다.</p>
+    <h3>이렇게 쓰면 재미있어요</h3>
+    <ul>
+      <li><b>커플</b> — 서로 시험지를 만들어 동시에 풀고, 점수가 낮은 쪽이 커피 사기.</li>
+      <li><b>친구 모임</b> — 한 명이 시험지를 만들고 단톡방에 뿌리면 순위표가 바로 완성됩니다.</li>
+      <li><b>팀·동아리</b> — 새로 온 사람이 기존 멤버를 얼마나 아는지 웃으면서 확인.</li>
+      <li><b>오랜 친구</b> — “우린 이 정도는 알 거라고 생각했는데”를 확인하는 용도.</li>
+    </ul>
+    <p>“정답”을 맞히는 시험이 아닙니다. 상대가 나를 <b>어떻게 기억하고 있는지</b>를 보는 시험이에요. 그래서 틀린 문항이 더 재미있습니다. 결과 화면에서 내가 고른 답과 상대가 고른 답을 나란히 보여 주니, “너는 내가 이럴 줄 알았어?”로 대화가 이어집니다.</p>
+  </details>
+
+  <div class="ad">
+    <span class="ad-label">AD</span>
+    <ins class="adsbygoogle" style="display:block;min-height:100px" data-ad-client="ca-pub-1889583966867923" data-ad-format="auto" data-full-width-responsive="true"></ins>
+  </div>
 </main>
 
 <footer class="foot">
@@ -193,6 +201,13 @@
       });
     } catch (e) {}
   });
+  var m = document.getElementById('helpModal');
+  if (m) {
+    var o = document.getElementById('helpBtn'), c = document.getElementById('helpClose');
+    if (o) o.addEventListener('click', function () { if (m.showModal) m.showModal(); else m.setAttribute('open',''); });
+    if (c) c.addEventListener('click', function () { if (m.close) m.close(); else m.removeAttribute('open'); });
+    m.addEventListener('click', function (e) { if (e.target === m && m.close) m.close(); });
+  }
 })();
 </script>
 </body>
