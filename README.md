@@ -1,12 +1,12 @@
 # 내 취향 맞히기 (taste-quiz)
 
-앱팩(AppPack) 스낵 시리즈 — 20문항 우정·커플 시험지. 출제자가 먼저 답해 링크를 만들면,
+앱팩(AppFac) 스낵 시리즈 — 20문항 우정·커플 시험지. 출제자가 먼저 답해 링크를 만들면,
 링크를 받은 사람이 같은 문항에 답하고 점수·순위가 나온다.
 
 - 배포(웹): https://taste-quiz.pages.dev (Cloudflare Pages, 앱팩 공용 계정)
 - API: https://taste-quiz-api.simhyeonu8.workers.dev (Cloudflare Worker + KV)
 - 저장소: `qotjdals147/taste-quiz`
-- 포탈: https://apppack.pages.dev
+- 포탈: https://appfac.pages.dev
 
 ## 흐름
 1. **출제자** `/create/` — 닉네임 → 20문항 선택 → 공유 링크 생성
