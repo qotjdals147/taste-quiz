@@ -52,7 +52,7 @@ privacy/ terms/   방침·약관
 ```
 
 - localStorage 키 `ap_taste_quiz_v1` (출제자 답안 초안, 풀이자 닉네임)
-- AdSense `ca-pub-1889583966867923` (성민 님 본인 계정)
+- AdSense `ca-pub-1889583966867923` (운영자 본인 계정)
 
 ## 수정 방법
 문항은 `data.js`만 고치면 된다(페이지가 그대로 읽음). 링크 형식은 `common.js`의
