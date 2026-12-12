@@ -186,6 +186,10 @@ h1{
 }
 .breakdown li.ok{background:var(--ok-soft)}
 .breakdown li.no{background:var(--chip)}
+.breakdown .ic{flex:0 0 auto}
+.breakdown .bq{flex:1 1 auto; min-width:0; line-height:1.45}
+.breakdown .bq small{display:block; font-size:10.5px; color:var(--sub); font-weight:700}
+.breakdown .bx{flex:0 0 auto; white-space:nowrap; font-size:11px; font-weight:800; color:var(--sub)}
 .ranklist{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:4px}
 .ranklist li{
   display:grid; grid-template-columns:20px 1fr auto; align-items:center; gap:8px;
