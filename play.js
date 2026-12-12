@@ -19,9 +19,7 @@
     i: 0,
     registered: false,
     myT: 0,
-    myScore: -1,
-    cdTimer: 0,
-    pendingNotice: false
+    myScore: -1
   };
 
   function show(id) {
@@ -117,46 +115,7 @@
     if (state.i < TOTAL - 1) { state.i++; render(); return; }
     var missing = state.a.indexOf(-1);
     if (missing !== -1) { state.i = missing; render(); toast('아직 안 고른 문항이 있어요.'); return; }
-    openPay();
-  });
-
-  /* ── 10초 카운트다운 모달 ── */
-  function openPay() {
-    if (state.cdTimer) return;
-    $('payModal').hidden = false;
-    $('cdNum').textContent = '10';
-    $('cdBar').style.width = '100%';
-    var end = Date.now() + 10000;
-    state.cdTimer = setInterval(function () {
-      var left = end - Date.now();
-      if (left <= 0) {
-        closePay();
-        registerAndShow('timeout');
-        return;
-      }
-      $('cdNum').textContent = String(Math.ceil(left / 1000));
-      $('cdBar').style.width = (left / 100).toFixed(1) + '%';
-    }, 100);
-  }
-  function closePay() {
-    if (state.cdTimer) { clearInterval(state.cdTimer); state.cdTimer = 0; }
-    $('payModal').hidden = true;
-  }
-  $('cancelBtn').addEventListener('click', function () {
-    closePay();
-    registerAndShow('cancel');
-  });
-  $('payBtn').addEventListener('click', function () {
-    closePay();
-    state.pendingNotice = true;
-    $('noticeModal').hidden = false;
-  });
-  $('noticeOk').addEventListener('click', function () {
-    $('noticeModal').hidden = true;
-    if (state.pendingNotice) {
-      state.pendingNotice = false;
-      registerAndShow('notice');
-    }
+    registerAndShow('finish');
   });
 
   /* ── 결과 ── */
@@ -275,8 +234,21 @@
   });
 
   $('retryBtn').addEventListener('click', function () {
-    toast('200원 재도전은 나이스페이 실결제 심사가 끝나면 열립니다.');
+    resetPlay();
   });
+
+  /* 결과 화면의 '다시 풀기' — 무료로 몇 번이든 다시 푼다.
+     처음부터 다시 고르면 마지막에 새 점수로 한 번 더 등록된다(순위표에는 풀이 기록이 쌓임). */
+  function resetPlay() {
+    state.a = new Array(TOTAL).fill(-1);
+    state.i = 0;
+    state.registered = false;
+    state.myScore = -1;
+    state.myT = 0;
+    show('playStep');
+    render();
+    toast('처음부터 다시 풀어요. 다 풀면 새 점수로 등록됩니다.');
+  }
 
   show('nickStep');
 })();

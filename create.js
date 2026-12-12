@@ -123,15 +123,40 @@
     $('shareInput').value = url;
     $('openPlay').href = '/play/?q=' + p;
     $('openBoard').href = '/board/?q=' + p;
+    drawQR(url);
     show('done');
     save();
   }
 
-  $('copyBtn').addEventListener('click', function () {
+  /* 입장 QR — 브라우저에서 직접 만든다(서버·외부 API 없음) */
+  function drawQR(url) {
+    var cv = $('qrCanvas'), fb = $('qrFallback');
+    if (!cv || !fb) return;
+    try {
+      if (!window.TQ_QR) throw new Error('no_qr');
+      window.TQ_QR.draw(cv, url, { size: 220, quiet: 4 });
+      cv.hidden = false;
+      fb.hidden = true;
+      cv.setAttribute('aria-label', state.n + '님의 취향 시험지 입장 QR 코드');
+    } catch (e) {
+      cv.hidden = true;
+      fb.hidden = false;
+    }
+  }
+
+  function copyLink(btn, doneText) {
+    var original = btn.textContent;
     Q.copyText($('shareInput').value).then(function () {
-      $('copyBtn').textContent = '복사됨!';
-      setTimeout(function () { $('copyBtn').textContent = '복사'; }, 1600);
+      btn.textContent = doneText || '복사됨!';
+      setTimeout(function () { btn.textContent = original; }, 1600);
     }, function () { toast('복사가 안 되면 주소를 길게 눌러 선택하세요.'); });
+  }
+
+  $('copyBtn').addEventListener('click', function () {
+    copyLink($('copyBtn'), '복사됨!');
+  });
+  $('copyBtn2').addEventListener('click', function () {
+    copyLink($('copyBtn2'), '링크 복사했어요!');
   });
 
   $('shareBtn').addEventListener('click', function () {

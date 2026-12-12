@@ -61,7 +61,7 @@
   <!-- 완료 -->
   <section id="done" hidden>
     <h1>시험지 완성!</h1>
-    <p class="lede">아래 링크를 친구나 연인에게 보내세요. 상대가 풀면 <b>점수와 순위표</b>가 쌓입니다.</p>
+    <p class="lede">아래 <b>링크</b>나 <b>QR 코드</b>를 친구나 연인에게 보내세요. 상대가 풀면 <b>점수와 순위표</b>가 쌓입니다.</p>
 
     <div class="panel">
       <div class="field">
@@ -71,13 +71,22 @@
           <button id="copyBtn" type="button">복사</button>
         </div>
       </div>
-      <button class="btn" id="shareBtn" type="button">카카오톡·문자로 보내기</button>
+
+      <div class="qrbox">
+        <span class="field-label">입장 QR 코드</span>
+        <canvas class="qrimg" id="qrCanvas" width="200" height="200" aria-label="시험지 입장 QR 코드"></canvas>
+        <p class="qr-fallback" id="qrFallback" hidden>QR을 그리지 못했어요. 위 링크를 복사해 보내 주세요.</p>
+        <p class="hint">친구가 휴대폰 카메라로 이 QR을 찍으면 시험지가 바로 열립니다. 위 링크와 같은 주소예요.</p>
+        <button class="btn ghost" id="copyBtn2" type="button" style="margin-top:10px">입장 링크 복사</button>
+      </div>
+
+      <button class="btn" id="shareBtn" type="button" style="margin-top:10px">카카오톡·문자로 보내기</button>
       <div class="btn-row">
         <a class="btn ghost" id="openPlay" href="#" target="_blank" rel="noopener">내 링크 열어 보기</a>
         <a class="btn ghost" id="openBoard" href="#">순위표 보기</a>
       </div>
       <p class="notice" id="doneNote">링크에는 내 닉네임과 20개 정답이 함께 담깁니다. 링크를 아는 사람은 정답을 볼 수 있으니, 정말 감추고 싶은 이야기는 넣지 마세요.</p>
-      <p class="hint">순위표는 친구들이 풀기 시작하면 채워집니다. 새로고침하면 최신 상태로 보여요.</p>
+      <p class="hint">순위표는 친구들이 풀기 시작하면 채워집니다. 새로고침하면 최신 상태로 보여요. QR은 화면 캡처해 단톡방에 올려도 되고, 종이에 인쇄해 붙여도 됩니다.</p>
     </div>
 
     <div class="panel">
@@ -122,6 +131,7 @@
 
 <script src="/data.js"></script>
 <script src="/common.js"></script>
+<script src="/qr.js"></script>
 <script src="/create.js"></script>
 <script>
 (function(){

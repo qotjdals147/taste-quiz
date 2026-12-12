@@ -87,7 +87,7 @@
         <a class="btn ghost" id="boardLink" href="#">순위표 보기</a>
         <a class="btn ghost" href="/create/">내 시험지 만들기</a>
       </div>
-      <button class="btn ghost" id="retryBtn" type="button" style="margin-top:8px">다시 풀기 (200원) · 준비 중</button>
+      <button class="btn ghost" id="retryBtn" type="button" style="margin-top:8px">처음부터 다시 풀기 (무료)</button>
     </div>
 
     <section class="panel">
@@ -114,33 +114,6 @@
     </section>
   </section>
 </main>
-
-<!-- 결과 등록 전 10초 모달 -->
-<div class="modal" id="payModal" hidden role="dialog" aria-modal="true" aria-labelledby="payTitle">
-  <div class="modal-card">
-    <p class="modal-kicker">결과 등록까지 잠깐</p>
-    <h2 class="modal-title" id="payTitle">💸 200원 결제하고 다시 풀기</h2>
-    <p class="modal-body">지금 등록하면 이번 답으로 점수가 확정됩니다. 200원을 결제하면 <b>한 번 더 풀어</b> 더 좋은 점수로 등록할 수 있어요.</p>
-    <div class="countdown">
-      <span class="num" id="cdNum">10</span>
-      <span class="cd-label" id="cdLabel" aria-live="polite">초 뒤에 자동으로<br>결과가 등록됩니다</span>
-    </div>
-    <div class="cdbar"><i id="cdBar"></i></div>
-    <button class="pay-btn" id="payBtn" type="button">200원 결제하고 다시 풀기</button>
-    <button class="cancel-btn" id="cancelBtn" type="button">취소하고 결과 등록</button>
-    <p class="modal-note">취소하거나 10초가 지나면 <b>지금 답으로 결과가 바로 등록</b>됩니다.</p>
-  </div>
-</div>
-
-<!-- 나이스페이 심사 안내 -->
-<div class="modal" id="noticeModal" hidden role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
-  <div class="modal-card">
-    <p class="modal-kicker">결제 준비 중</p>
-    <h2 class="modal-title" id="noticeTitle">나이스페이 실결제 심사 중이에요</h2>
-    <p class="modal-body">곧 실결제가 열립니다. 지금은 200원 결제 없이, <b>이번 답으로 결과를 확인</b>해 주세요. 다음에 다시 도전할 수 있게 준비해 둘게요.</p>
-    <button class="btn" id="noticeOk" type="button">결과 확인하기</button>
-  </div>
-</div>
 
 <footer class="foot">
   <nav aria-label="바닥글">
